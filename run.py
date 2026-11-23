@@ -69,6 +69,7 @@ def predict(path, out=None):
     P.index.name = "row"
     os.makedirs(RESULTS, exist_ok=True)
     out = out or os.path.join(RESULTS, f"predictions_{os.path.splitext(os.path.basename(path))[0]}.csv")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     P.to_csv(out, encoding="utf-8-sig")
     c = R.counts
     print(f"{os.path.basename(path)}: rows {c['rows_total']} (analysed {c['rows_analyzed']}, duplicate {c['rows_duplicate']}, "
